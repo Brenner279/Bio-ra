@@ -214,71 +214,13 @@
 
     <!-- 4. INTERFACE DO USUÁRIO (HUD DO APLICATIVO ANDROID) -->
     
-    <!-- Barra Superior -->
-    <header class="relative z-30 p-3 sm:p-4 flex items-center justify-between gap-2 pointer-events-auto">
-        <!-- Logo & Status RA -->
+    <!-- Cabeçalho BioAR: interface dedicada à Realidade Aumentada -->
+    <header class="relative z-30 p-3 sm:p-4 flex items-center justify-between gap-2 pointer-events-none">
         <div class="flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-2xl cartoon-card">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-orange-400 flex items-center justify-center text-white text-xl shadow-inner border-2 border-slate-800">
-                <i class="ph-fill ph-heartbeat"></i>
-            </div>
-            <div>
-                <div class="flex items-center gap-1.5">
-                    <h1 class="font-black text-slate-800 text-base sm:text-lg leading-none">BioAR</h1>
-                    <span class="bg-emerald-100 text-emerald-800 border border-emerald-500 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full uppercase flex items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Atlas 3D
-                    </span>
-                </div>
-                <p class="text-[11px] font-bold text-slate-500 hidden sm:block">Toque e arraste para girar o órgão</p>
-            </div>
-        </div>
-
-        <!-- Botões de Ação Rápida no Topo -->
-        <div class="flex items-center gap-2">
-            <!-- Scanner compartilhado MindAR (navegador e APK offline) -->
-            <button id="btn-arcore" onclick="startMarkerScanner()" class="cartoon-btn bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm" title="Abrir ou fechar realidade aumentada pelos quatro marcadores">
-                <i class="ph-bold ph-scan text-lg"></i>
-                <span class="hidden sm:inline">Modo RA</span>
-            </button>
-
-            <!-- Alternar Câmera Real / Simulador -->
-            <button id="btn-camera" onclick="toggleCamera()" class="cartoon-btn bg-sky-400 hover:bg-sky-300 text-slate-900 font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm">
-                <i class="ph-bold ph-camera text-lg"></i>
-                <span id="camera-btn-text" class="hidden md:inline">Usar Câmera Real</span>
-            </button>
-
-            <!-- Modo Quiz Educativo -->
-            <button id="btn-quiz" onclick="toggleQuizMode()" class="cartoon-btn bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm">
-                <i class="ph-bold ph-question text-lg"></i>
-                <span id="quiz-btn-text">Desafio Quiz</span>
-            </button>
-
-            <!-- Arquitetura do Projeto Android (Guia Técnico) -->
-            <button onclick="toggleTechModal(true)" class="cartoon-btn bg-violet-500 hover:bg-violet-400 text-white font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm" title="Como desenvolver no Android">
-                <i class="ph-bold ph-android-logo text-lg"></i>
-                <span class="hidden sm:inline">Guia Android</span>
-            </button>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-orange-400 flex items-center justify-center text-white text-xl shadow-inner border-2 border-slate-800"><i class="ph-fill ph-heartbeat"></i></div>
+            <div><div class="flex items-center gap-1.5"><h1 class="font-black text-slate-800 text-base sm:text-lg leading-none">BioAR</h1><span class="bg-emerald-100 text-emerald-800 border border-emerald-500 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full uppercase">Realidade Aumentada</span></div><p class="text-[11px] font-bold text-slate-500">Aponte a câmera para um marcador</p></div>
         </div>
     </header>
-
-    <!-- Banner do Modo Quiz (Aparece apenas quando o Quiz está ativo) -->
-    <div id="quiz-banner" class="hidden relative z-30 mx-auto max-w-md w-[92%] bg-amber-300 px-4 py-3 rounded-2xl cartoon-card pointer-events-auto transition-all">
-        <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-white border-2 border-slate-800 flex items-center justify-center text-2xl shrink-0">
-                    🎯
-                </div>
-                <div>
-                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-900 block">Encontre no modelo 3D:</span>
-                    <h2 id="quiz-question-target" class="text-base sm:text-lg font-black text-slate-900 leading-tight">Carregando pergunta...</h2>
-                </div>
-            </div>
-            <div class="text-right shrink-0 bg-white/80 px-2.5 py-1 rounded-xl border-2 border-slate-800">
-                <span class="text-[10px] font-extrabold text-slate-500 block">PONTOS</span>
-                <span id="quiz-score" class="text-base font-black text-emerald-600">0</span>
-            </div>
-        </div>
-        <p id="quiz-feedback" class="text-xs font-extrabold mt-1.5 text-slate-800 hidden"></p>
-    </div>
 
     <!-- Controles Laterais Flutuantes (Explodir Partes, Pinos, Resetar) -->
     <div class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-2.5 pointer-events-auto">
@@ -362,75 +304,9 @@
         </div>
     </footer>
 
-    <!-- 5. MODAL TÉCNICO: ARQUITETURA PARA DESENVOLVIMENTO ANDROID -->
-    <div id="tech-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-white w-full max-w-2xl max-h-[88vh] rounded-3xl cartoon-card flex flex-col overflow-hidden">
-            <!-- Cabeçalho Modal -->
-            <div class="bg-violet-500 text-white px-6 py-4 border-b-4 border-slate-800 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <i class="ph-fill ph-android-logo text-3xl"></i>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-black leading-none">Plano de Desenvolvimento Android (RA)</h2>
-                        <p class="text-xs font-bold text-violet-100 mt-0.5">Arquitetura recomendada para publicar seu app na Google Play</p>
-                    </div>
-                </div>
-                <button onclick="toggleTechModal(false)" class="cartoon-btn bg-white text-slate-900 w-9 h-9 rounded-xl flex items-center justify-center font-black">
-                    ✕
-                </button>
-            </div>
-
-            <!-- Conteúdo do Guia -->
-            <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-slate-700 text-sm leading-relaxed">
-                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5">
-                    <h3 class="font-black text-emerald-900 text-base flex items-center gap-2">
-                        <span>🚀</span> 1. Qual tecnologia escolher? (2 Caminhos)
-                    </h3>
-                    <div class="grid sm:grid-cols-2 gap-3 mt-2">
-                        <div class="bg-white p-3 rounded-xl border border-emerald-200">
-                            <span class="font-black text-slate-800 block">Opção A: Unity + AR Foundation (Recomendado)</span>
-                            <p class="text-xs mt-1 font-semibold text-slate-600">Ideal para visual 3D estilo "desenho/cartoon" (Toon Shaders), animações orgânicas de batimento/respiração e detecção de imagens (marcadores impressos em apostilas).</p>
-                        </div>
-                        <div class="bg-white p-3 rounded-xl border border-emerald-200">
-                            <span class="font-black text-slate-800 block">Opção B: Kotlin Nativo + Sceneview (ARCore)</span>
-                            <p class="text-xs mt-1 font-semibold text-slate-600">Usa Jetpack Compose para a interface e a biblioteca <code>io.github.sceneview:arsceneview</code> para renderizar arquivos <code>.glb</code> em RA com ótimo desempenho.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5">
-                    <h3 class="font-black text-sky-900 text-base flex items-center gap-2">
-                        <span>🎨</span> 2. Como criar os Órgãos em 3D "Estilo Desenho Amigável"?
-                    </h3>
-                    <ul class="list-disc list-inside text-xs font-bold text-slate-700 space-y-1.5 mt-2">
-                        <li><strong>Modelagem (Blender):</strong> Use formas arredondadas (Subdivision Surface) sem texturas médicas realistas/sangrentas. Prefira cores vibrantes e pastéis (como neste protótipo).</li>
-                        <li><strong>Toon Shader / Cel Shading:</strong> Aplique um material de sombreamento em 2 ou 3 tons com contorno escuro fino (Outline) para parecer uma ilustração 2D viva em 3D.</li>
-                        <li><strong>Exportação glTF / GLB:</strong> Separe cada subparte do órgão como um nó nomeado (ex: <code>Aorta_Mesh</code>, <code>Ventriculo_Esq_Mesh</code>) para detectar o toque individual (Raycasting).</li>
-                    </ul>
-                </div>
-
-                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
-                    <h3 class="font-black text-amber-900 text-base flex items-center gap-2">
-                        <span>📲</span> 3. Fluxo de Interação em Sala de Aula (Marcador vs Superfície)
-                    </h3>
-                    <p class="text-xs font-bold text-slate-700 mt-1">
-                        Com o <strong>ARCore Augmented Images</strong>, você pode criar cartões impressos (Flashcards de Anatomia). Quando o aluno aponta a câmera para o cartão do Coração, o modelo 3D salta da folha! Caso não tenha o cartão, o <strong>Plane Detection</strong> posiciona o órgão sobre a carteira escolar.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Rodapé Modal -->
-            <div class="p-4 bg-slate-100 border-t-2 border-slate-300 flex justify-end">
-                <button onclick="toggleTechModal(false)" class="cartoon-btn bg-emerald-400 text-slate-900 font-black px-5 py-2 rounded-xl text-sm">
-                    Voltar ao Atlas 3D
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- RA WEB: scanner de imagem executado diretamente no navegador -->
     <section id="web-ar-layer" class="hidden" aria-label="Realidade aumentada pelo navegador">
         <div id="web-ar-container"></div>
-        <button id="web-ar-close" type="button" onclick="stopWebMarkerScanner()">✕ Fechar RA</button>
         <div id="web-ar-status">Iniciando câmera. Aponte para o marcador A1.</div>
     </section>
 
@@ -2066,6 +1942,9 @@
         window.onload = function () {
             initThreeJS();
             animate();
+            // Inicia automaticamente o scanner de Realidade Aumentada.
+            // A primeira abertura solicita a permissão de câmera ao usuário.
+            window.setTimeout(() => startMarkerScanner(), 250);
         };
     </script>
 </body>
